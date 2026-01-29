@@ -3,7 +3,9 @@ package com.refund.root.domain;
 import java.math.BigDecimal;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.refund.common.annotation.Excel;
+import com.refund.common.annotation.SensitiveData;
 import com.refund.common.core.domain.BaseEntity;
 
 /**
@@ -33,10 +35,12 @@ public class RfUsers extends BaseEntity
 
     /** 手机号 */
     @Excel(name = "手机号")
+    @SensitiveData(SensitiveData.SensitiveType.PHONE_NUMBER)
     private String phoneNumber;
 
     /** 邮箱 */
     @Excel(name = "邮箱")
+    @SensitiveData(SensitiveData.SensitiveType.EMAIL)
     private String email;
 
     /** sangke */
@@ -46,11 +50,26 @@ public class RfUsers extends BaseEntity
     private String wave;
 
     /** 用户密码(加密存储) */
+    @JsonIgnore
+    @SensitiveData(SensitiveData.SensitiveType.PASSWORD)
     private String password;
 
     /** 封禁次数 */
     @Excel(name = "封禁次数")
     private Long bansCount;
+
+    /** 银行卡号 */
+    @Excel(name = "银行卡号")
+    @SensitiveData(SensitiveData.SensitiveType.BANK_CARD)
+    private String cardNumber;
+
+    /** 已退款金额 */
+    @Excel(name = "已退款金额")
+    private BigDecimal refundedAmount;
+
+    /** 是否管理员: 0-否 1-是 */
+    @Excel(name = "是否管理员")
+    private Long isAdmin;
 
     public void setUserId(Long userId) 
     {
@@ -147,9 +166,39 @@ public class RfUsers extends BaseEntity
         this.bansCount = bansCount;
     }
 
-    public Long getBansCount() 
+    public Long getBansCount()
     {
         return bansCount;
+    }
+
+    public void setCardNumber(String cardNumber)
+    {
+        this.cardNumber = cardNumber;
+    }
+
+    public String getCardNumber()
+    {
+        return cardNumber;
+    }
+
+    public void setRefundedAmount(BigDecimal refundedAmount)
+    {
+        this.refundedAmount = refundedAmount;
+    }
+
+    public BigDecimal getRefundedAmount()
+    {
+        return refundedAmount;
+    }
+
+    public void setIsAdmin(Long isAdmin)
+    {
+        this.isAdmin = isAdmin;
+    }
+
+    public Long getIsAdmin()
+    {
+        return isAdmin;
     }
 
     @Override
@@ -166,6 +215,9 @@ public class RfUsers extends BaseEntity
             .append("password", getPassword())
             .append("createTime", getCreateTime())
             .append("bansCount", getBansCount())
+            .append("cardNumber", getCardNumber())
+            .append("refundedAmount", getRefundedAmount())
+            .append("isAdmin", getIsAdmin())
             .toString();
     }
 }

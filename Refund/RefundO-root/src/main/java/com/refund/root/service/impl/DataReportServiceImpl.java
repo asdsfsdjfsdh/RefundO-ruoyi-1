@@ -80,13 +80,14 @@ public class DataReportServiceImpl implements DataReportService {
         }
 
         // 审批率 - 从Redis缓存中获取，若不存在则查询数据库并缓存
-        double approvalRatio = (double) redisTemplate.opsForValue().get("approvalRatio");
-        if (approvalRatio == 0.0d) {
+        Double approvalRatio = (Double) redisTemplate.opsForValue().get("approvalRatio");
+        if (approvalRatio == null) {
 //            获取是所有status==4的申请，并计算审批率
             Integer totalApprovedCount = dataReportMapper.getTotalApprovedCount();
-            double approvedRatio = (double) totalApprovedCount / refundCount;
+            Double approvedRatio = (double) totalApprovedCount / refundCount;
 
             redisTemplate.opsForValue().set("approvalRatio", approvedRatio);
+            approvalRatio = approvedRatio;
         }
 
         // 平均审批时间 - 从Redis缓存中获取，若不存在则查询数据库并缓存

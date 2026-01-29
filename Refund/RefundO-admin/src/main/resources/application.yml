@@ -70,13 +70,13 @@ spring:
   # redis 配置
   redis:
     # 地址
-    host: localhost
+    host: 120.26.110.204
     # 端口，默认为6379
     port: 6379
     # 数据库索引
     database: 1
     # 密码
-    password: 125801
+    password:
     # 连接超时时间
     timeout: 10s
     lettuce:
@@ -143,3 +143,82 @@ aliyun:
     endpoint: https://oss-cn-beijing.aliyuncs.com
     bucketName: zjx-project
     region: cn-beijing
+
+# 安全防护配置
+security:
+  # IP白名单配置
+  ip:
+    whitelist:
+      enabled: false
+      ips: localhost,127.0.0.1
+    blacklist:
+      enabled: true
+      ips:
+
+  # CSRF配置（部分接口启用）
+  csrf:
+    enabled: true
+    protected-paths:
+      - /api/admin
+      - /api/refund
+
+  # 安全审计配置
+  audit:
+    enabled: true
+    log-sensitive-operations: true
+
+# API签名验证配置
+api:
+  signature:
+    enabled: true
+    secret: refundO-api-secret-key-2024-change-in-production
+    app-id: refundO-app
+
+# 密码策略配置
+password:
+  policy:
+    enabled: true
+    min-length: 8
+    max-length: 20
+    require-uppercase: true
+    require-lowercase: true
+    require-digit: true
+    require-special-char: false
+
+# HTTPS强制跳转（生产环境启用）
+# server:
+#   ssl:
+#     enabled: true
+#     key-store: classpath:keystore.p12
+#     key-store-password: your-password
+#     key-store-type: PKCS12
+#     key-alias: tomcat
+
+# 性能优化配置
+performance:
+  # 慢查询阈值（毫秒）
+  slow-query:
+    threshold: 500
+    log-sql: true
+
+  # 压缩配置
+  compression:
+    enabled: true
+    min-response-size: 1024  # 小于1KB的不压缩
+
+  # 缓存配置
+  cache:
+    enabled: true
+    cache-null-values: false  # 不缓存空值，防止缓存穿透
+
+  # 异步配置
+  async:
+    core-pool-size: 8        # 核心业务线程池大小
+    io-pool-size: 16         # IO密集型线程池大小
+    email-pool-size: 5       # 邮件发送线程池大小
+    audit-pool-size: 3       # 审计日志线程池大小
+
+  # 监控配置
+  monitor:
+    enabled: true
+    slow-operation-threshold: 1000  # 慢操作阈值（毫秒）

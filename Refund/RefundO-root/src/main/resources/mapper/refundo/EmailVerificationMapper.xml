@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.refund.root.mapper.refundo.EmailVerificationMapper">
+
+    <resultMap type="com.refund.root.domain.refundo.EmailVerification" id="EmailVerificationResult">
+        <result property="id"    column="id"    />
+        <result property="email"    column="email"    />
+        <result property="code"    column="code"    />
+        <result property="type"    column="type"    />
+        <result property="expireTime"    column="expire_time"    />
+        <result property="used"    column="used"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectEmailVerificationVo">
+        select id, email, code, type, expire_time, used, create_time from email_verification
+    </sql>
+
+    <select id="selectByEmailAndType" resultMap="EmailVerificationResult">
+        <include refid="selectEmailVerificationVo"/>
+        where email = #{email} and type = #{type} and used = 0
+        order by create_time desc
+        limit 1
+    </select>
+
+    <select id="selectByEmail" parameterType="String" resultMap="EmailVerificationResult">
+        <include refid="selectEmailVerificationVo"/>
+        where email = #{email}
+        order by create_time desc
+    </select>
+
+    <insert id="insert" parameterType="com.refund.root.domain.refundo.EmailVerification" useGeneratedKeys="true" keyProperty="id">
+        insert into email_verification
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="email != null">email,</if>
+            <if test="code != null">code,</if>
+            <if test="type != null">type,</if>
+            <if test="expireTime != null">expire_time,</if>
+            <if test="used != null">used,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="email != null">#{email},</if>
+            <if test="code != null">#{code},</if>
+            <if test="type != null">#{type},</if>
+            <if test="expireTime != null">#{expireTime},</if>
+            <if test="used != null">#{used},</if>
+        </trim>
+    </insert>
+
+    <update id="updateUsed">
+        update email_verification set used = 1 where id = #{id}
+    </update>
+
+    <delete id="deleteExpired">
+        delete from email_verification where expire_time &lt; now()
+    </delete>
+
+</mapper>

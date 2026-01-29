@@ -20,6 +20,7 @@ import com.refund.common.core.domain.AjaxResult;
 import com.refund.common.core.domain.entity.SysDictData;
 import com.refund.common.core.page.TableDataInfo;
 import com.refund.common.enums.BusinessType;
+import com.refund.common.utils.MessageUtils;
 import com.refund.common.utils.StringUtils;
 import com.refund.common.utils.poi.ExcelUtil;
 import com.refund.system.service.ISysDictDataService;
@@ -56,7 +57,7 @@ public class SysDictDataController extends BaseController
     {
         List<SysDictData> list = dictDataService.selectDictDataList(dictData);
         ExcelUtil<SysDictData> util = new ExcelUtil<SysDictData>(SysDictData.class);
-        util.exportExcel(response, list, "字典数据");
+        util.exportExcel(response, list, MessageUtils.message("export.dict.data"));
     }
 
     /**

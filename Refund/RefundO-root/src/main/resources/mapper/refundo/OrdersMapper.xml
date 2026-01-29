@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.refund.root.mapper.refundo.OrdersMapper">
+
+    <resultMap type="com.refund.root.domain.refundo.Orders" id="OrdersResult">
+        <result property="orderId"    column="order_id"    />
+        <result property="orderNumber"    column="order_number"    />
+        <result property="productId"    column="product_id"    />
+        <result property="uid"    column="uid"    />
+        <result property="orderTime"    column="order_time"    />
+        <result property="isRefund"    column="is_refund"    />
+        <result property="refundState"    column="refund_state"    />
+        <result property="refundTime"    column="refund_time"    />
+        <result property="refundMethod"    column="refund_method"    />
+        <result property="refundAccount"    column="refund_account"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectOrdersVo">
+        select order_id, order_number, product_id, uid, order_time, is_refund, refund_state,
+               refund_time, refund_method, refund_account, create_time, update_time from orders
+    </sql>
+
+    <select id="selectByOrderId" parameterType="Integer" resultMap="OrdersResult">
+        <include refid="selectOrdersVo"/>
+        where order_id = #{orderId}
+    </select>
+
+    <select id="selectByUid" parameterType="Long" resultMap="OrdersResult">
+        <include refid="selectOrdersVo"/>
+        where uid = #{uid}
+        order by order_time desc
+    </select>
+
+    <select id="selectByUidAndRefund" resultMap="OrdersResult">
+        <include refid="selectOrdersVo"/>
+        where uid = #{uid}
+        <if test="isRefund != null">
+            and is_refund = #{isRefund}
+        </if>
+        order by order_time desc
+    </select>
+
+    <select id="selectAllRefundOrders" resultMap="OrdersResult">
+        <include refid="selectOrdersVo"/>
+        where is_refund = 1 and refund_state = 0
+        order by order_time desc
+    </select>
+
+    <select id="selectByOrderIds" resultMap="OrdersResult">
+        <include refid="selectOrdersVo"/>
+        where order_id in
+        <foreach item="orderId" collection="orderIds" open="(" separator="," close=")">
+            #{orderId}
+        </foreach>
+    </select>
+
+    <select id="selectByOrderNumber" parameterType="String" resultMap="OrdersResult">
+        <include refid="selectOrdersVo"/>
+        where order_number = #{orderNumber}
+    </select>
+
+    <insert id="insert" parameterType="com.refund.root.domain.refundo.Orders" useGeneratedKeys="true" keyProperty="orderId">
+        insert into orders
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="orderNumber != null">order_number,</if>
+            <if test="productId != null">product_id,</if>
+            <if test="uid != null">uid,</if>
+            <if test="orderTime != null">order_time,</if>
+            <if test="isRefund != null">is_refund,</if>
+            <if test="refundState != null">refund_state,</if>
+            <if test="refundTime != null">refund_time,</if>
+            <if test="refundMethod != null">refund_method,</if>
+            <if test="refundAccount != null">refund_account,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="orderNumber != null">#{orderNumber},</if>
+            <if test="productId != null">#{productId},</if>
+            <if test="uid != null">#{uid},</if>
+            <if test="orderTime != null">#{orderTime},</if>
+            <if test="isRefund != null">#{isRefund},</if>
+            <if test="refundState != null">#{refundState},</if>
+            <if test="refundTime != null">#{refundTime},</if>
+            <if test="refundMethod != null">#{refundMethod},</if>
+            <if test="refundAccount != null">#{refundAccount},</if>
+        </trim>
+    </insert>
+
+    <update id="update" parameterType="com.refund.root.domain.refundo.Orders">
+        update orders
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="productId != null">product_id = #{productId},</if>
+            <if test="orderTime != null">order_time = #{orderTime},</if>
+            <if test="isRefund != null">is_refund = #{isRefund},</if>
+            <if test="refundState != null">refund_state = #{refundState},</if>
+            <if test="refundTime != null">refund_time = #{refundTime},</if>
+            <if test="refundMethod != null">refund_method = #{refundMethod},</if>
+            <if test="refundAccount != null">refund_account = #{refundAccount},</if>
+        </trim>
+        where order_id = #{orderId}
+    </update>
+
+    <update id="updateRefundStatus">
+        update orders set
+            is_refund = #{isRefund},
+            refund_state = #{refundState},
+            refund_time = #{refundTime},
+            refund_method = #{refundMethod},
+            refund_account = #{refundAccount}
+        where order_id = #{orderId}
+    </update>
+
+</mapper>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.refund.root.mapper.refundo.ProductMapper">
+
+    <resultMap type="com.refund.root.domain.refundo.Product" id="ProductResult">
+        <result property="hash"    column="hash"    />
+        <result property="productId"    column="product_id"    />
+        <result property="price"    column="price"    />
+        <result property="refundPercent"    column="refund_percent"    />
+        <result property="refundAmount"    column="refund_amount"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectProductVo">
+        select hash, product_id, price, refund_percent, refund_amount, create_time from product
+    </sql>
+
+    <select id="findByProduct_id" parameterType="String" resultMap="ProductResult">
+        <include refid="selectProductVo"/>
+        where product_id = #{productId}
+    </select>
+
+    <select id="findByHashAndProductId" resultMap="ProductResult">
+        <include refid="selectProductVo"/>
+        where hash = #{hash} and product_id = #{productId}
+    </select>
+
+    <select id="findByProductIds" resultMap="ProductResult">
+        <include refid="selectProductVo"/>
+        where product_id in
+        <foreach item="productId" collection="productIds" open="(" separator="," close=")">
+            #{productId}
+        </foreach>
+    </select>
+
+    <select id="selectAll" resultMap="ProductResult">
+        <include refid="selectProductVo"/>
+    </select>
+
+    <select id="checkHash" parameterType="String" resultMap="ProductResult">
+        <include refid="selectProductVo"/>
+        where hash = #{hash}
+    </select>
+
+    <insert id="insert" parameterType="com.refund.root.domain.refundo.Product">
+        insert into product
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="hash != null">hash,</if>
+            <if test="productId != null">product_id,</if>
+            <if test="price != null">price,</if>
+            <if test="refundPercent != null">refund_percent,</if>
+            <if test="refundAmount != null">refund_amount,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="hash != null">#{hash},</if>
+            <if test="productId != null">#{productId},</if>
+            <if test="price != null">#{price},</if>
+            <if test="refundPercent != null">#{refundPercent},</if>
+            <if test="refundAmount != null">#{refundAmount},</if>
+        </trim>
+    </insert>
+
+</mapper>

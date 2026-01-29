@@ -15,6 +15,7 @@ import com.refund.common.core.controller.BaseController;
 import com.refund.common.core.domain.AjaxResult;
 import com.refund.common.core.page.TableDataInfo;
 import com.refund.common.enums.BusinessType;
+import com.refund.common.utils.MessageUtils;
 import com.refund.common.utils.poi.ExcelUtil;
 import com.refund.system.domain.SysOperLog;
 import com.refund.system.service.ISysOperLogService;
@@ -47,7 +48,7 @@ public class SysOperlogController extends BaseController
     {
         List<SysOperLog> list = operLogService.selectOperLogList(operLog);
         ExcelUtil<SysOperLog> util = new ExcelUtil<SysOperLog>(SysOperLog.class);
-        util.exportExcel(response, list, "操作日志");
+        util.exportExcel(response, list, MessageUtils.message("export.operlog.data"));
     }
 
     @Log(title = "操作日志", businessType = BusinessType.DELETE)

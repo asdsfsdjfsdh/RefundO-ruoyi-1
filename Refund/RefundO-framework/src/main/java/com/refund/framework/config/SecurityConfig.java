@@ -18,6 +18,10 @@ import org.springframework.security.web.authentication.logout.LogoutFilter;
 import org.springframework.web.filter.CorsFilter;
 import com.refund.framework.config.properties.PermitAllUrlProperties;
 import com.refund.framework.security.filter.JwtAuthenticationTokenFilter;
+import com.refund.framework.security.filter.RateLimitFilter;
+import com.refund.framework.security.filter.ApiSignatureFilter;
+import com.refund.framework.security.filter.IpWhitelistFilter;
+import com.refund.framework.security.filter.CsrfProtectionFilter;
 import com.refund.framework.security.handle.AuthenticationEntryPointImpl;
 import com.refund.framework.security.handle.LogoutSuccessHandlerImpl;
 
@@ -65,6 +69,30 @@ public class SecurityConfig
      */
     @Autowired
     private PermitAllUrlProperties permitAllUrl;
+
+    /**
+     * 限流过滤器
+     */
+    @Autowired
+    private RateLimitFilter rateLimitFilter;
+
+    /**
+     * API签名验证过滤器
+     */
+    @Autowired
+    private ApiSignatureFilter apiSignatureFilter;
+
+    /**
+     * IP白名单/黑名单过滤器
+     */
+    @Autowired
+    private IpWhitelistFilter ipWhitelistFilter;
+
+    /**
+     * CSRF保护过滤器
+     */
+    @Autowired
+    private CsrfProtectionFilter csrfProtectionFilter;
 
     /**
      * 身份验证实现
@@ -120,6 +148,14 @@ public class SecurityConfig
             })
             // 添加Logout filter
             .logout(logout -> logout.logoutUrl("/logout").logoutSuccessHandler(logoutSuccessHandler))
+            // 添加IP白名单/黑名单 filter (最先执行)
+            .addFilterBefore(ipWhitelistFilter, LogoutFilter.class)
+            // 添加限流 filter
+            .addFilterBefore(rateLimitFilter, IpWhitelistFilter.class)
+            // 添加API签名验证 filter
+            .addFilterBefore(apiSignatureFilter, RateLimitFilter.class)
+            // 添加CSRF保护 filter
+            .addFilterBefore(csrfProtectionFilter, ApiSignatureFilter.class)
             // 添加JWT filter
             .addFilterBefore(authenticationTokenFilter, UsernamePasswordAuthenticationFilter.class)
             // 添加CORS filter

@@ -70,4 +70,73 @@ public interface RfUsersMapper
      * @return 结果
      */
     int updateUsersStatus(@Param("userIds") Long[] userIds, @Param("status") Integer status);
+
+    // ==================== RefundO 需要的方法 ====================
+
+    /**
+     * 根据用户ID查询用户（RefundO）
+     */
+    public RfUsers selectRfUsersByUserId(Long userId);
+
+    /**
+     * 查询用户信息列表（RefundO）
+     */
+    public List<RfUsers> selectRfUsersList(RfUsers rfUsers);
+
+    /**
+     * 新增用户信息（RefundO）
+     */
+    public int insertRfUsers(RfUsers rfUsers);
+
+    /**
+     * 根据用户名或邮箱查询用户（用于登录）
+     */
+    public RfUsers selectUserByUsernameOrEmail(@Param("username") String username, @Param("email") String email);
+
+    /**
+     * 根据邮箱查询用户
+     */
+    public RfUsers selectUserByEmail(@Param("email") String email);
+
+    /**
+     * 根据用户名查询用户
+     */
+    public RfUsers selectUserByUsername(@Param("username") String username);
+
+    /**
+     * 更新用户名
+     */
+    public int updateUserName(@Param("username") String username, @Param("userId") Long userId);
+
+    /**
+     * 更新用户邮箱
+     */
+    public int updateUserEmail(@Param("email") String email, @Param("userId") Long userId);
+
+    /**
+     * 更新用户手机号
+     */
+    public int updateUserPhoneNumber(@Param("phoneNumber") String phoneNumber, @Param("userId") Long userId);
+
+    /**
+     * 更新用户余额和已退款金额
+     */
+    public int updateUserAmount(@Param("balance") java.math.BigDecimal balance,
+                                @Param("refundedAmount") java.math.BigDecimal refundedAmount,
+                                @Param("userId") Long userId);
+
+    /**
+     * 更新用户密码
+     */
+    public int updateUserPassword(@Param("password") String password, @Param("userId") Long userId);
+
+    /**
+     * 更新用户 SankMoney
+     */
+    public int updateUserSangke(@Param("sangke") String sangke, @Param("userId") Long userId);
+
+    /**
+     * 更新用户 WAVE
+     */
+    public int updateUserWave(@Param("wave") String wave, @Param("userId") Long userId);
 }

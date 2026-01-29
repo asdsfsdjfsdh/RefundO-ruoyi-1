@@ -6,28 +6,28 @@ spring:
         druid:
             # 主库数据源
             master:
-                url: jdbc:mysql://localhost:3306/ruoyi?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
+                url: jdbc:mysql://120.26.110.204:3307/ruoyi?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&useServerPrepStmts=true&cachePrepStmts=true&prepStmtCacheSize=250&prepStmtCacheSqlLimit=2048
                 username: root
                 password: 125801
             # 从库数据源
             slave:
                 # 从数据源开关/默认关闭
                 enabled: false
-                url: 
-                username: 
-                password: 
-            # 初始连接数
-            initialSize: 5
+                url:
+                username:
+                password:
+            # 初始连接数（性能优化：根据实际负载调整）
+            initialSize: 10
             # 最小连接池数量
-            minIdle: 10
-            # 最大连接池数量
-            maxActive: 20
+            minIdle: 20
+            # 最大连接池数量（性能优化：根据实际负载调整）
+            maxActive: 50
             # 配置获取连接等待超时的时间
             maxWait: 60000
             # 配置连接超时时间
-            connectTimeout: 30000
+            connectTimeout: 10000
             # 配置网络超时时间
-            socketTimeout: 60000
+            socketTimeout: 30000
             # 配置间隔多久才进行一次检测，检测需要关闭的空闲连接，单位是毫秒
             timeBetweenEvictionRunsMillis: 60000
             # 配置一个连接在池中最小生存的时间，单位是毫秒
@@ -35,11 +35,20 @@ spring:
             # 配置一个连接在池中最大生存的时间，单位是毫秒
             maxEvictableIdleTimeMillis: 900000
             # 配置检测连接是否有效
-            validationQuery: SELECT 1 FROM DUAL
+            validationQuery: SELECT 1
             testWhileIdle: true
             testOnBorrow: false
             testOnReturn: false
-            webStatFilter: 
+            # 性能优化：开启PSCache
+            poolPreparedStatements: true
+            maxPoolPreparedStatementPerConnectionSize: 20
+            # 性能优化：开启连接泄漏检测
+            removeAbandoned: true
+            removeAbandonedTimeout: 1800
+            logAbandoned: true
+            # 性能优化：异步关闭连接
+            asyncInit: true
+            webStatFilter:
                 enabled: true
             statViewServlet:
                 enabled: true
@@ -52,10 +61,13 @@ spring:
             filter:
                 stat:
                     enabled: true
-                    # 慢SQL记录
+                    # 慢SQL记录（性能优化：降低阈值以发现更多慢查询）
                     log-slow-sql: true
-                    slow-sql-millis: 1000
+                    slow-sql-millis: 500
                     merge-sql: true
                 wall:
+                    enabled: true
                     config:
                         multi-statement-allow: true
+                        # 性能优化：允许批量操作
+                        batch-allow: true

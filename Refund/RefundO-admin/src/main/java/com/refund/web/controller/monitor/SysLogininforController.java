@@ -15,6 +15,7 @@ import com.refund.common.core.controller.BaseController;
 import com.refund.common.core.domain.AjaxResult;
 import com.refund.common.core.page.TableDataInfo;
 import com.refund.common.enums.BusinessType;
+import com.refund.common.utils.MessageUtils;
 import com.refund.common.utils.poi.ExcelUtil;
 import com.refund.framework.web.service.SysPasswordService;
 import com.refund.system.domain.SysLogininfor;
@@ -51,7 +52,7 @@ public class SysLogininforController extends BaseController
     {
         List<SysLogininfor> list = logininforService.selectLogininforList(logininfor);
         ExcelUtil<SysLogininfor> util = new ExcelUtil<SysLogininfor>(SysLogininfor.class);
-        util.exportExcel(response, list, "登录日志");
+        util.exportExcel(response, list, MessageUtils.message("export.logininfor.data"));
     }
 
     @PreAuthorize("@ss.hasPermi('monitor:logininfor:remove')")

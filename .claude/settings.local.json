@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tree:*)",
+      "Bash(mysql:*)",
+      "Bash(mvn clean compile:*)",
+      "Bash(find:*)",
+      "Bash(comm:*)",
+      "Bash(git checkout:*)",
+      "Bash(git ls-tree:*)",
+      "Bash(git commit:*)",
+      "Bash(flutter clean:*)",
+      "Bash(git rm:*)",
+      "Bash(flutter run:*)",
+      "Bash(wc:*)",
+      "Bash(git add:*)",
+      "Bash(flutter analyze:*)"
+    ]
+  }
+}

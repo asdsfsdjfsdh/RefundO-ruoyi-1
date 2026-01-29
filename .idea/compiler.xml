@@ -13,6 +13,7 @@
         <module name="RefundO-common" />
         <module name="RefundO-generator" />
         <module name="RefundO-quartz" />
+        <module name="RefundO-user" />
         <module name="RefundO-admin" />
       </profile>
     </annotationProcessing>

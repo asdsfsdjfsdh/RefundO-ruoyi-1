@@ -16,10 +16,13 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="password"    column="password"    />
         <result property="createTime"    column="create_time"    />
         <result property="bansCount"    column="bans_count"    />
+        <result property="cardNumber"    column="card_number"    />
+        <result property="refundedAmount"    column="refunded_amount"    />
+        <result property="isAdmin"    column="is_admin"    />
     </resultMap>
 
     <sql id="selectUsersVo">
-        select user_id, username, balance, user_status, phone_number, email, sangke, wave, password, create_time, bans_count from rf_users
+        select user_id, username, balance, user_status, phone_number, email, sangke, wave, password, create_time, bans_count, card_number, refunded_amount, is_admin from rf_users
     </sql>
 
     <select id="selectUsersList" parameterType="RfUsers" resultMap="UsersResult">
@@ -51,6 +54,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="password != null">password,</if>
             <if test="createTime != null">create_time,</if>
             <if test="bansCount != null">bans_count,</if>
+            <if test="cardNumber != null">card_number,</if>
+            <if test="refundedAmount != null">refunded_amount,</if>
+            <if test="isAdmin != null">is_admin,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="username != null">#{username},</if>
@@ -63,6 +69,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="password != null">#{password},</if>
             <if test="createTime != null">#{createTime},</if>
             <if test="bansCount != null">#{bansCount},</if>
+            <if test="cardNumber != null">#{cardNumber},</if>
+            <if test="refundedAmount != null">#{refundedAmount},</if>
+            <if test="isAdmin != null">#{isAdmin},</if>
          </trim>
     </insert>
 
@@ -79,6 +88,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="password != null">password = #{password},</if>
             <if test="createTime != null">create_time = #{createTime},</if>
             <if test="bansCount != null">bans_count = #{bansCount},</if>
+            <if test="cardNumber != null">card_number = #{cardNumber},</if>
+            <if test="refundedAmount != null">refunded_amount = #{refundedAmount},</if>
+            <if test="isAdmin != null">is_admin = #{isAdmin},</if>
         </trim>
         where user_id = #{userId}
     </update>
@@ -106,9 +118,102 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </delete>
 
     <delete id="deleteUsersByUserIds" parameterType="String">
-        delete from rf_users where user_id in 
+        delete from rf_users where user_id in
         <foreach item="userId" collection="array" open="(" separator="," close=")">
             #{userId}
         </foreach>
     </delete>
+
+    <!-- ==================== RefundO 需要的 SQL ==================== -->
+
+    <select id="selectRfUsersByUserId" parameterType="Long" resultMap="UsersResult">
+        <include refid="selectUsersVo"/>
+        where user_id = #{userId}
+    </select>
+
+    <select id="selectRfUsersList" parameterType="RfUsers" resultMap="UsersResult">
+        <include refid="selectUsersVo"/>
+        <where>
+            <if test="username != null and username != ''"> and username like concat('%', #{username}, '%')</if>
+            <if test="email != null and email != ''"> and email = #{email}</if>
+        </where>
+    </select>
+
+    <insert id="insertRfUsers" parameterType="RfUsers" useGeneratedKeys="true" keyProperty="userId">
+        insert into rf_users
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="username != null">username,</if>
+            <if test="balance != null">balance,</if>
+            <if test="userStatus != null">user_status,</if>
+            <if test="phoneNumber != null">phone_number,</if>
+            <if test="email != null">email,</if>
+            <if test="sangke != null">sangke,</if>
+            <if test="wave != null">wave,</if>
+            <if test="password != null">password,</if>
+            <if test="bansCount != null">bans_count,</if>
+            <if test="cardNumber != null">card_number,</if>
+            <if test="refundedAmount != null">refunded_amount,</if>
+            <if test="isAdmin != null">is_admin,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="username != null">#{username},</if>
+            <if test="balance != null">#{balance},</if>
+            <if test="userStatus != null">#{userStatus},</if>
+            <if test="phoneNumber != null">#{phoneNumber},</if>
+            <if test="email != null">#{email},</if>
+            <if test="sangke != null">#{sangke},</if>
+            <if test="wave != null">#{wave},</if>
+            <if test="password != null">#{password},</if>
+            <if test="bansCount != null">#{bansCount},</if>
+            <if test="cardNumber != null">#{cardNumber},</if>
+            <if test="refundedAmount != null">#{refundedAmount},</if>
+            <if test="isAdmin != null">#{isAdmin},</if>
+        </trim>
+    </insert>
+
+    <select id="selectUserByUsernameOrEmail" resultMap="UsersResult">
+        <include refid="selectUsersVo"/>
+        where username = #{username} or email = #{email}
+        limit 1
+    </select>
+
+    <select id="selectUserByEmail" parameterType="String" resultMap="UsersResult">
+        <include refid="selectUsersVo"/>
+        where email = #{email}
+        limit 1
+    </select>
+
+    <select id="selectUserByUsername" parameterType="String" resultMap="UsersResult">
+        <include refid="selectUsersVo"/>
+        where username = #{username}
+        limit 1
+    </select>
+
+    <update id="updateUserName">
+        update rf_users set username = #{username} where user_id = #{userId}
+    </update>
+
+    <update id="updateUserEmail">
+        update rf_users set email = #{email} where user_id = #{userId}
+    </update>
+
+    <update id="updateUserPhoneNumber">
+        update rf_users set phone_number = #{phoneNumber} where user_id = #{userId}
+    </update>
+
+    <update id="updateUserAmount">
+        update rf_users set balance = #{balance}, refunded_amount = #{refundedAmount} where user_id = #{userId}
+    </update>
+
+    <update id="updateUserPassword">
+        update rf_users set password = #{password} where user_id = #{userId}
+    </update>
+
+    <update id="updateUserSangke">
+        update rf_users set sangke = #{sangke} where user_id = #{userId}
+    </update>
+
+    <update id="updateUserWave">
+        update rf_users set wave = #{wave} where user_id = #{userId}
+    </update>
 </mapper>
