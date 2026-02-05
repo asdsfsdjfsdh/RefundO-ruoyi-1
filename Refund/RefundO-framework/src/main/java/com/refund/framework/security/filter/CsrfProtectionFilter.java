@@ -122,11 +122,16 @@ public class CsrfProtectionFilter extends OncePerRequestFilter {
         // 对于JWT认证，使用token作为会话标识
         String authHeader = request.getHeader("Authorization");
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
-            return authHeader.substring(7);
+            String token = authHeader.substring(7);
+            logger.info("CSRF Protection - 从Authorization header获取JWT Token (前50字符): {}",
+                token.substring(0, Math.min(50, token.length())));
+            return token;
         }
 
         // 对于Session认证，使用Session ID
-        return request.getRequestedSessionId();
+        String sessionId = request.getRequestedSessionId();
+        logger.info("CSRF Protection - 使用Session ID: {}", sessionId);
+        return sessionId;
     }
 
     /**

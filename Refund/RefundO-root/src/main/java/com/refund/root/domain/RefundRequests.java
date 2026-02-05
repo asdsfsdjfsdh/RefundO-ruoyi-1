@@ -78,12 +78,62 @@ public class RefundRequests extends BaseEntity {
     @Excel(name = "扫描ID")
     private String scanIds;
 
+    /**
+     * 订单ID
+     */
+    @Excel(name = "订单ID")
+    private Integer orderId;
+
+    /**
+     * 订单号
+     */
+    @Excel(name = "订单号")
+    private String orderNumber;
+
+    /**
+     * 产品ID
+     */
+    @Excel(name = "产品ID")
+    private String productId;
+
     public String getScanId() {
         return scanIds;
     }
 
     public void setScanId(String scanIds) {
         this.scanIds = scanIds;
+    }
+
+    public String getScanIds() {
+        return scanIds;
+    }
+
+    public void setScanIds(String scanIds) {
+        this.scanIds = scanIds;
+    }
+
+    public Integer getOrderId() {
+        return orderId;
+    }
+
+    public void setOrderId(Integer orderId) {
+        this.orderId = orderId;
+    }
+
+    public String getOrderNumber() {
+        return orderNumber;
+    }
+
+    public void setOrderNumber(String orderNumber) {
+        this.orderNumber = orderNumber;
+    }
+
+    public String getProductId() {
+        return productId;
+    }
+
+    public void setProductId(String productId) {
+        this.productId = productId;
     }
 
     public void setRequestId(Long requestId) {
@@ -182,6 +232,9 @@ public class RefundRequests extends BaseEntity {
                 .append("paymentNumber", getPaymentNumber())
                 .append("requestNumber", getRequestNumber())
                 .append("scanId", getScanId())
+                .append("orderId", getOrderId())
+                .append("orderNumber", getOrderNumber())
+                .append("productId", getProductId())
                 .toString();
     }
 }

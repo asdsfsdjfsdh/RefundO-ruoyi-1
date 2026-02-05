@@ -14,11 +14,19 @@ public interface IRefundTransactionsService
 {
     /**
      * 查询退款交易记录
-     * 
+     *
      * @param transId 退款交易记录主键
      * @return 退款交易记录
      */
     public RefundTransactions selectRefundTransactionsByTransId(Long transId);
+
+    /**
+     * 根据申请编号查询退款交易记录
+     *
+     * @param requestId 退款申请编号
+     * @return 退款交易记录
+     */
+    public RefundTransactions selectRefundTransactionsByRequestId(Long requestId);
 
     /**
      * 查询退款交易记录列表

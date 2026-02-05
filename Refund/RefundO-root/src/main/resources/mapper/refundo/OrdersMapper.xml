@@ -70,8 +70,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="productId != null">product_id,</if>
             <if test="uid != null">uid,</if>
             <if test="orderTime != null">order_time,</if>
-            <if test="isRefund != null">is_refund,</if>
-            <if test="refundState != null">refund_state,</if>
+            is_refund,
+            refund_state,
             <if test="refundTime != null">refund_time,</if>
             <if test="refundMethod != null">refund_method,</if>
             <if test="refundAccount != null">refund_account,</if>
@@ -81,8 +81,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="productId != null">#{productId},</if>
             <if test="uid != null">#{uid},</if>
             <if test="orderTime != null">#{orderTime},</if>
-            <if test="isRefund != null">#{isRefund},</if>
-            <if test="refundState != null">#{refundState},</if>
+            #{isRefund},
+            #{refundState},
             <if test="refundTime != null">#{refundTime},</if>
             <if test="refundMethod != null">#{refundMethod},</if>
             <if test="refundAccount != null">#{refundAccount},</if>

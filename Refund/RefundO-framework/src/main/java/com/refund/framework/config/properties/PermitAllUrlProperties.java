@@ -45,14 +45,32 @@ public class PermitAllUrlProperties implements InitializingBean, ApplicationCont
 
             // 获取方法上边的注解 替代path variable 为 *
             Anonymous method = AnnotationUtils.findAnnotation(handlerMethod.getMethod(), Anonymous.class);
-            Optional.ofNullable(method).ifPresent(anonymous -> Objects.requireNonNull(info.getPatternsCondition().getPatterns())
-                    .forEach(url -> urls.add(RegExUtils.replaceAll(url, PATTERN, ASTERISK))));
+            Optional.ofNullable(method).ifPresent(anonymous -> {
+                if (info.getPatternsCondition() != null && info.getPatternsCondition().getPatterns() != null) {
+                    info.getPatternsCondition().getPatterns()
+                        .forEach(url -> {
+                            String finalUrl = RegExUtils.replaceAll(url, PATTERN, ASTERISK);
+                            urls.add(finalUrl);
+                            System.out.println("PermitAllUrl: Found @Anonymous on method: " + finalUrl);
+                        });
+                }
+            });
 
             // 获取类上边的注解, 替代path variable 为 *
             Anonymous controller = AnnotationUtils.findAnnotation(handlerMethod.getBeanType(), Anonymous.class);
-            Optional.ofNullable(controller).ifPresent(anonymous -> Objects.requireNonNull(info.getPatternsCondition().getPatterns())
-                    .forEach(url -> urls.add(RegExUtils.replaceAll(url, PATTERN, ASTERISK))));
+            Optional.ofNullable(controller).ifPresent(anonymous -> {
+                if (info.getPatternsCondition() != null && info.getPatternsCondition().getPatterns() != null) {
+                    info.getPatternsCondition().getPatterns()
+                        .forEach(url -> {
+                            String finalUrl = RegExUtils.replaceAll(url, PATTERN, ASTERISK);
+                            urls.add(finalUrl);
+                            System.out.println("PermitAllUrl: Found @Anonymous on controller: " + finalUrl);
+                        });
+                }
+            });
         });
+
+        System.out.println("PermitAllUrl: All anonymous URLs: " + urls);
     }
 
     @Override

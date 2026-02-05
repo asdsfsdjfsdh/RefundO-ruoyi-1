@@ -1,5 +1,6 @@
 package com.refund.root.controller.api;
 
+import com.refund.common.annotation.Anonymous;
 import com.refund.common.core.domain.AjaxResult;
 import com.refund.common.core.controller.BaseController;
 import com.refund.common.core.domain.entity.SysUser;
@@ -36,6 +37,7 @@ public class RefundOUserController extends BaseController {
      * 用户注册
      * POST /api/user/register
      */
+    @Anonymous
     @PostMapping("/register")
     public AjaxResult registerUser(@RequestBody RfUsers request) {
         try {
@@ -61,6 +63,7 @@ public class RefundOUserController extends BaseController {
      * 用户登录
      * POST /api/user/login
      */
+    @Anonymous
     @PostMapping("/login")
     public AjaxResult loginUser(@RequestBody LoginRequest request) {
         try {

@@ -40,6 +40,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where trans_id = #{transId}
     </select>
 
+    <select id="selectRefundTransactionsByRequestId" parameterType="Long" resultMap="RefundTransactionsResult">
+        <include refid="selectRefundTransactionsVo"/>
+        where refund_transactions.request_id = #{requestId}
+    </select>
+
     <insert id="insertRefundTransactions" parameterType="RefundTransactions" useGeneratedKeys="true" keyProperty="transId">
         insert into refund_transactions
         <trim prefix="(" suffix=")" suffixOverrides=",">

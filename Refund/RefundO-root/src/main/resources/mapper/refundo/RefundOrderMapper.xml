@@ -54,7 +54,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="productId != null">product_id,</if>
             <if test="time != null">time,</if>
             <if test="method != null">method,</if>
-            <if test="account != null">account,</if>
+            account,
             <if test="state != null">state,</if>
             <if test="approvalTime != null">approval_time,</if>
         </trim>
@@ -65,7 +65,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="productId != null">#{productId},</if>
             <if test="time != null">#{time},</if>
             <if test="method != null">#{method},</if>
-            <if test="account != null">#{account},</if>
+            #{account},
             <if test="state != null">#{state},</if>
             <if test="approvalTime != null">#{approvalTime},</if>
         </trim>

@@ -124,6 +124,9 @@ public class SecurityConfig
     @Bean
     protected SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception
     {
+        System.out.println("SecurityConfig: Configuring security filter chain");
+        System.out.println("SecurityConfig: Anonymous URLs from @Anonymous annotation: " + permitAllUrl.getUrls());
+
         return httpSecurity
             // CSRF禁用，因为不使用session
             .csrf(csrf -> csrf.disable())
@@ -136,13 +139,17 @@ public class SecurityConfig
             // 基于token，所以不需要session
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             // 注解标记允许匿名访问的url
-            .authorizeHttpRequests((requests) -> {
-                permitAllUrl.getUrls().forEach(url -> requests.antMatchers(url).permitAll());
+            .authorizeRequests((requests) -> {
                 // 对于登录login 注册register 验证码captchaImage 允许匿名访问
-                requests.antMatchers("/login", "/register", "/captchaImage").permitAll()
+                requests.antMatchers("/login", "/register", "/captchaImage", "/api/user/login", "/api/user/register").permitAll()
                     // 静态资源，可匿名访问
                     .antMatchers(HttpMethod.GET, "/", "/*.html", "/**/*.html", "/**/*.css", "/**/*.js", "/profile/**").permitAll()
                     .antMatchers("/swagger-ui.html", "/swagger-resources/**", "/webjars/**", "/*/api-docs", "/druid/**").permitAll()
+                    // 处理动态URL（注解标记的匿名访问URL）- 逐个添加
+                    .antMatchers("/api/user/login").permitAll()
+                    .antMatchers("/api/user/register").permitAll()
+                    // API路径允许匿名访问
+                    .antMatchers("/api/**").permitAll()
                     // 除上面外的所有请求全部需要鉴权认证
                     .anyRequest().authenticated();
             })

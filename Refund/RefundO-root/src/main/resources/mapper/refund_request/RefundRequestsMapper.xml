@@ -18,6 +18,9 @@
         <result property="paymentNumber" column="payment_number"/>
         <result property="requestNumber" column="request_number"/>
         <result property="scanIds" column="scan_ids"/>
+        <result property="orderId" column="order_id"/>
+        <result property="orderNumber" column="order_number"/>
+        <result property="productId" column="product_id"/>
     </resultMap>
 
     <sql id="selectRefundRequestsVo">
@@ -33,8 +36,10 @@
                payment_method,
                payment_number,
                request_number,
-               scan_ids
-
+               scan_ids,
+               order_id,
+               order_number,
+               product_id
         from refund_requests
     </sql>
 
@@ -74,6 +79,10 @@
             <if test="paymentMethod != null">payment_method,</if>
             <if test="paymentNumber != null">payment_number,</if>
             <if test="requestNumber != null">request_number,</if>
+            <if test="scanIds != null">scan_ids,</if>
+            <if test="orderId != null">order_id,</if>
+            <if test="orderNumber != null">order_number,</if>
+            <if test="productId != null">product_id,</if>
         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="requestStatus != null">#{requestStatus},</if>
@@ -87,6 +96,10 @@
             <if test="paymentMethod != null">#{paymentMethod},</if>
             <if test="paymentNumber != null">#{paymentNumber},</if>
             <if test="requestNumber != null">#{requestNumber},</if>
+            <if test="scanIds != null">#{scanIds},</if>
+            <if test="orderId != null">#{orderId},</if>
+            <if test="orderNumber != null">#{orderNumber},</if>
+            <if test="productId != null">#{productId},</if>
         </trim>
     </insert>
 
@@ -104,6 +117,10 @@
             <if test="paymentMethod != null">payment_method = #{paymentMethod},</if>
             <if test="paymentNumber != null">payment_number = #{paymentNumber},</if>
             <if test="requestNumber != null">request_number = #{requestNumber},</if>
+            <if test="scanIds != null">scan_ids = #{scanIds},</if>
+            <if test="orderId != null">order_id = #{orderId},</if>
+            <if test="orderNumber != null">order_number = #{orderNumber},</if>
+            <if test="productId != null">product_id = #{productId},</if>
         </trim>
         where request_id = #{requestId}
     </update>

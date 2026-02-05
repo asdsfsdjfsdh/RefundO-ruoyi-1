@@ -42,4 +42,9 @@ public interface ProductMapper {
      * 检查产品hash是否正确
      */
     Product checkHash(@Param("hash") String hash);
+
+    /**
+     * 根据产品ID删除产品（用于测试数据清理）
+     */
+    int deleteByProductId(@Param("productId") String productId);
 }

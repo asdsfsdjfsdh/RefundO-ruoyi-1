@@ -67,4 +67,11 @@ public class RefundOProductService {
                 && existingProduct.getRefundPercent().equals(product.getRefundPercent())
                 && existingProduct.getRefundAmount().compareTo(product.getRefundAmount()) == 0;
     }
+
+    /**
+     * 根据产品ID删除产品（用于测试数据清理）
+     */
+    public int deleteByProductId(String productId) {
+        return productMapper.deleteByProductId(productId);
+    }
 }
